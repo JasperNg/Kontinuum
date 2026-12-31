@@ -72,7 +72,7 @@ object AccountScopedKeys {
         // Interface. The bottom app bar toggle belongs with the bar itself, which is a whole
         // per-account file: without it here an account could arrange its own bar and then have
         // another account switch the bar off for everyone.
-        "bottom_app_bar",
+        "bottom_app_bar", "center_tabs",
         "hide_fab_in_post_feed", "hide_subreddit_description", "default_search_result_tab",
         "lazy_mode_interval", "shadowbox_hide_text_and_previewless_posts",
         "vote_buttons_on_the_right", "show_absolute_number_of_votes",

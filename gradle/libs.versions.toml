@@ -12,6 +12,7 @@ aspectj = "1.9.25.1"
 # AGP 9.3 ships lint 32.3.
 lint = "32.3.0"
 composeBom = "2025.11.01"
+okhttp = "5.4.0"
 adaptive = "1.1.0"
 lifecycle = "2.11.0"
 paging = "3.5.0"
@@ -80,7 +81,8 @@ jsr305 = { module = "com.google.code.findbugs:jsr305", version = "3.0.2" }
 retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-scalars = { module = "com.squareup.retrofit2:converter-scalars", version.ref = "retrofit" }
 retrofit-guava = { module = "com.squareup.retrofit2:adapter-guava", version.ref = "retrofit" }
-okhttp = { module = "com.squareup.okhttp3:okhttp", version = "5.4.0" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+mockwebserver = { module = "com.squareup.okhttp3:mockwebserver3", version.ref = "okhttp" }
 dagger-runtime = { module = "com.google.dagger:dagger", version.ref = "dagger" }
 dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 eventbus-runtime = { module = "org.greenrobot:eventbus", version.ref = "eventbus" }
@@ -123,6 +125,8 @@ compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeB
 compose-material3 = { module = "androidx.compose.material3:material3", version = "1.5.0-alpha01" }
 compose-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 compose-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 compose-adaptive-core = { module = "androidx.compose.material3.adaptive:adaptive", version.ref = "adaptive" }
 compose-adaptive-layout = { module = "androidx.compose.material3.adaptive:adaptive-layout", version.ref = "adaptive" }
 compose-adaptive-navigation = { module = "androidx.compose.material3.adaptive:adaptive-navigation", version.ref = "adaptive" }

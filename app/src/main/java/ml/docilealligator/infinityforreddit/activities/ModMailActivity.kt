@@ -154,10 +154,12 @@ import ml.docilealligator.infinityforreddit.markdown.MarkdownUtils
 import ml.docilealligator.infinityforreddit.moderation.modmail.Conversation
 import ml.docilealligator.infinityforreddit.repositories.ModMailConversationRepository
 import ml.docilealligator.infinityforreddit.state.DataLoadState
+import ml.docilealligator.infinityforreddit.ui.settings.rememberSharedPreferenceBoolean
 import ml.docilealligator.infinityforreddit.ui.theme.KontinuumTheme
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.utils.Utils
 import ml.docilealligator.infinityforreddit.utils.bindEditTextWithItemClickListener
+import ml.docilealligator.infinityforreddit.utils.centerTabsIfEnabled
 import ml.docilealligator.infinityforreddit.viewmodels.ModConversationAction
 import ml.docilealligator.infinityforreddit.viewmodels.ModMailConversationViewModel
 import ml.docilealligator.infinityforreddit.viewmodels.ModMailState
@@ -269,6 +271,7 @@ class ModMailActivity : BaseActivity() {
                     val scope = rememberCoroutineScope()
                     val pagerState = rememberPagerState { 4 }
                     val selectedTabIndex = pagerState.currentPage
+                    val centerTabs by rememberSharedPreferenceBoolean(mSharedPreferences, SharedPreferencesUtils.CENTER_TABS)
                     var isToolbarMenuOpen by remember { mutableStateOf(false) }
 
                     val isStateSpinnerShownState = remember { mutableStateOf(false) }
@@ -463,7 +466,7 @@ class ModMailActivity : BaseActivity() {
                                     PrimaryScrollableTabRow(
                                         selectedTabIndex = selectedTabIndex,
                                         containerColor = Color(mCustomThemeWrapper.tabLayoutWithCollapsedCollapsingToolbarTabBackground),
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier.fillMaxWidth().centerTabsIfEnabled(centerTabs),
                                         edgePadding = 0.dp,
                                         indicator = {
                                             TabRowDefaults.PrimaryIndicator(

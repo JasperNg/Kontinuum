@@ -6,11 +6,13 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.TwoStatePreference
 import androidx.recyclerview.widget.RecyclerView
 import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.TestInfinity
 import ml.docilealligator.infinityforreddit.activities.SettingsActivity
 import ml.docilealligator.infinityforreddit.shadows.ShadowContextImplWithDisplay
+import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils as Keys
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -64,6 +66,26 @@ class SettingsScreenDeliveryTest {
             View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY),
         )
         view.layout(0, 0, w, h)
+    }
+
+    @Test
+    fun aboutShowsUpdateDefaultsAndPreservesSwitchChanges() {
+        val about = AboutPreferenceFragment()
+        activity.navigateToSettingsFragment(about, "About")
+        idle()
+        val auto = requireNotNull(about.findPreference<TwoStatePreference>(Keys.AUTO_CHECK_UPDATES))
+        val beta = requireNotNull(about.findPreference<TwoStatePreference>(Keys.INCLUDE_PRERELEASE_UPDATES))
+        assertTrue(auto.isChecked)
+        assertEquals(false, beta.isChecked)
+        assertEquals(activity.getString(R.string.update_check_summary),
+            about.findPreference<Preference>(Keys.CHECK_FOR_UPDATES)?.summary)
+        auto.isChecked = false
+        beta.isChecked = true
+        val reopened = AboutPreferenceFragment()
+        activity.navigateToSettingsFragment(reopened, "About")
+        idle()
+        assertEquals(false, reopened.findPreference<TwoStatePreference>(Keys.AUTO_CHECK_UPDATES)?.isChecked)
+        assertEquals(true, reopened.findPreference<TwoStatePreference>(Keys.INCLUDE_PRERELEASE_UPDATES)?.isChecked)
     }
 
     /**

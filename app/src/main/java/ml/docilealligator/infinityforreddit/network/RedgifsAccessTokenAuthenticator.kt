@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import java.io.IOException
 import ml.docilealligator.infinityforreddit.apis.RedgifsAPI
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import okhttp3.Headers.Companion.toHeaders
@@ -19,6 +20,7 @@ class RedgifsAccessTokenAuthenticator(
 ) : Interceptor {
     private val api by lazy {
         Retrofit.Builder()
+            .client(NetworkModule.clientBuilder().build())
             .baseUrl(APIUtils.REDGIFS_API_BASE_URI)
             .addConverterFactory(ScalarsConverterFactory.create())
             .build()

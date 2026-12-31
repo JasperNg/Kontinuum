@@ -50,8 +50,8 @@ android {
         applicationId = "io.github.jasperng.kontinuum"
         minSdk = 24
         targetSdk { version = release(36) }
-        versionCode = 237
-        versionName = "8.4.1.1"
+        versionCode = 238
+        versionName = "8.4.1.1-alpha.2"
 
         javaCompileOptions.annotationProcessorOptions.argument("eventBusIndex", eventBusIndex)
         testInstrumentationRunner = "com.kaspersky.kaspresso.runner.KaspressoRunner"
@@ -255,6 +255,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.preview)
     debugImplementation(libs.compose.tooling)
+    debugImplementation(libs.compose.test.manifest)
     implementation(libs.bundles.adaptive)
     implementation(libs.androidx.activityCompose)
     implementation(libs.compose.livedata)
@@ -277,6 +278,8 @@ dependencies {
     testImplementation(libs.androidx.archTesting)
 
     androidTestImplementation(libs.bundles.androidTest)
+    androidTestImplementation(libs.compose.test.junit4)
+    androidTestImplementation(libs.mockwebserver)
     androidTestImplementation(libs.bundles.kaspresso)
     androidTestUtil(libs.androidx.test.orchestrator)
 }

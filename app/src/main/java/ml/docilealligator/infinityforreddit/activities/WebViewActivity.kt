@@ -14,6 +14,7 @@ import android.util.Log
 import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
+import android.webkit.WebResourceRequest
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -32,6 +33,7 @@ import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.customviews.LollipopBugFixedWebView
 import ml.docilealligator.infinityforreddit.customviews.WebViewRenderProcessGone
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.ui.components.*
 import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils
 
@@ -64,6 +66,9 @@ class WebViewActivity : BaseActivity() {
         view.settings.javaScriptEnabled = true
         view.settings.domStorageEnabled = true
         view.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                NetworkModule.testRouting?.webResponse(request) ?: super.shouldInterceptRequest(view, request)
+
             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
                 this@WebViewActivity.url = url
                 pageTitle = url

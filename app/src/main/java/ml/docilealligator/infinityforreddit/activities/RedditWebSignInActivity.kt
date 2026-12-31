@@ -30,6 +30,7 @@ import ml.docilealligator.infinityforreddit.customviews.RedditLoginPage
 import ml.docilealligator.infinityforreddit.customviews.WebViewRenderProcessGone
 import ml.docilealligator.infinityforreddit.databinding.ActivityRedditWebSignInBinding
 import ml.docilealligator.infinityforreddit.events.RedditWebSignInEvent
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.network.RedditWebTokens
 import ml.docilealligator.infinityforreddit.network.WebLogin
 import ml.docilealligator.infinityforreddit.network.WebViewRedditWebTokenSource
@@ -154,6 +155,9 @@ class RedditWebSignInActivity : BaseActivity() {
         view.settings.userAgentString = RedditLoginPage.chromeUserAgent(view.settings)
         RedditLoginPage.hideConsentBanner(view)
         view.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                NetworkModule.testRouting?.webResponse(request) ?: super.shouldInterceptRequest(view, request)
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 // Web pages stay in the WebView. Anything else (the Reddit app's own links, intent:
                 // URLs) would leave the sign-in, so it is not followed.

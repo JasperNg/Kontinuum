@@ -135,6 +135,7 @@ import ml.docilealligator.infinityforreddit.subscribeduser.SubscribedUserData
 import ml.docilealligator.infinityforreddit.thing.FetchSubscribedThing
 import ml.docilealligator.infinityforreddit.thing.SortType
 import ml.docilealligator.infinityforreddit.thing.SortTypeSelectionCallback
+import ml.docilealligator.infinityforreddit.update.UpdateViewModel
 import ml.docilealligator.infinityforreddit.user.FetchUserData
 import ml.docilealligator.infinityforreddit.user.UserData
 import ml.docilealligator.infinityforreddit.utils.APIUtils
@@ -308,6 +309,9 @@ class MainActivity : BaseActivity(), SortTypeSelectionCallback,
             toolbar.layoutParams = params
         }
         initializeNotificationAndBindView()
+        val updates = ViewModelProvider(this, UpdateViewModel.factory)[UpdateViewModel::class.java]
+        updates.observeOffers(this, supportFragmentManager, automatic = true)
+        if (savedInstanceState == null) updates.check(automatic = true)
     }
 
     private val collapseListener = object : AppBarStateChangeListener() {
@@ -324,6 +328,7 @@ class MainActivity : BaseActivity(), SortTypeSelectionCallback,
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(
             bar.appbarLayoutMainActivity, bar.collapsingToolbarLayoutMainActivity, bar.toolbar
         )
+        tabs.tabMode = TabLayout.MODE_SCROLLABLE
         applyTabLayoutTheme(tabs)
         applyFABTheme(navigationWrapper.floatingActionButton)
     }
@@ -825,7 +830,6 @@ class MainActivity : BaseActivity(), SortTypeSelectionCallback,
         applyResumeTab()
         pager.isUserInputEnabled = !disableSwipingBetweenTabs
         if (tabsEnabled) {
-            tabs.tabMode = TabLayout.MODE_SCROLLABLE
             tabLayoutMediator = TabLayoutMediator(tabs, pager, false) { tab, position ->
                 val page = pages.pageAt(position)
                 tab.tag = page?.key.orEmpty()

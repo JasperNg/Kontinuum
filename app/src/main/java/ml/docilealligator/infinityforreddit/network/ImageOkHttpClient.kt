@@ -3,6 +3,7 @@ package ml.docilealligator.infinityforreddit.network
 import android.content.Context
 import java.util.concurrent.TimeUnit
 import ml.docilealligator.infinityforreddit.Infinity
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.apimonitor.ApiMonitorEventListener
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
@@ -55,7 +56,12 @@ object ImageOkHttpClient {
     }
 
     private fun build(applicationContext: Context): OkHttpClient {
-        val builder = OkHttpClient.Builder()
+        val proxySelector = PreferenceProxySelector.get(
+            applicationContext.getSharedPreferences(
+                SharedPreferencesUtils.PROXY_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE
+            )
+        )
+        val builder = NetworkModule.clientBuilder(proxySelector)
             .readTimeout(30, TimeUnit.SECONDS)
             .connectTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
@@ -80,14 +86,6 @@ object ImageOkHttpClient {
             val apiCallTracker = applicationContext.appComponent.apiCallTracker()
             builder.eventListenerFactory(ApiMonitorEventListener.Factory(apiCallTracker))
         }
-
-        // Read per connection, as for the API clients: this one is built once for the process.
-        val proxySelector = PreferenceProxySelector.get(
-            applicationContext.getSharedPreferences(
-                SharedPreferencesUtils.PROXY_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE
-            )
-        )
-        builder.proxySelector(proxySelector)
 
         return proxySelector.track(builder.build())
     }

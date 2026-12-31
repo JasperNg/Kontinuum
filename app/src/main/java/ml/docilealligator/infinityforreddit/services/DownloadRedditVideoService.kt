@@ -43,19 +43,19 @@ import ml.docilealligator.infinityforreddit.apis.DownloadFile
 import ml.docilealligator.infinityforreddit.broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.events.ShareMediaEvent
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.network.DownloadProgressResponseBody
 import ml.docilealligator.infinityforreddit.utils.DocumentTreeUtils
 import ml.docilealligator.infinityforreddit.utils.NotificationUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.utils.Utils
-import okhttp3.OkHttpClient
 import okhttp3.ResponseBody
 import org.greenrobot.eventbus.EventBus
 import retrofit2.Retrofit
 
 class DownloadRedditVideoService : JobService() {
     private val jobs = ServiceJobs(this)
-    private val downloadClient by lazy { OkHttpClient() }
+    private val downloadClient by lazy { NetworkModule.clientBuilder().build() }
     @field:Inject @field:Named("download_media") lateinit var retrofit: Retrofit
     @field:Inject @field:Named("default") lateinit var sharedPreferences: SharedPreferences
     @field:Inject lateinit var customThemeWrapper: CustomThemeWrapper

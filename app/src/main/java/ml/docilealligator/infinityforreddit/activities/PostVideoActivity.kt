@@ -23,6 +23,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -45,6 +46,7 @@ import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase
 import ml.docilealligator.infinityforreddit.databinding.ActivityPostVideoBinding
 import ml.docilealligator.infinityforreddit.events.SubmitVideoOrGifPostEvent
 import ml.docilealligator.infinityforreddit.events.SwitchAccountEvent
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.subreddit.Flair
 import ml.docilealligator.infinityforreddit.utils.CameraCapturePermissionHelper
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
@@ -203,7 +205,8 @@ class PostVideoActivity : BaseActivity(),
             Player.REPEAT_MODE_OFF
         }
         // Media3 opens and reads the URI on its loader thread.
-        val http = DefaultHttpDataSource.Factory().setUserAgent(Util.getUserAgent(this, "Infinity"))
+        val http = if (NetworkModule.testRouting != null) OkHttpDataSource.Factory(NetworkModule.clientBuilder().build())
+            else DefaultHttpDataSource.Factory().setUserAgent(Util.getUserAgent(this, "Infinity"))
         val source = ProgressiveMediaSource.Factory(DefaultDataSource.Factory(this, http))
             .createMediaSource(MediaItem.fromUri(uri))
         preview.setMediaSource(source, positionMs)

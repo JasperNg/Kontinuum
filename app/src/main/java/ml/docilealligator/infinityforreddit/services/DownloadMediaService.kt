@@ -43,6 +43,7 @@ import ml.docilealligator.infinityforreddit.apis.StreamableAPI
 import ml.docilealligator.infinityforreddit.broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.events.ShareMediaEvent
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.network.DownloadProgressResponseBody
 import ml.docilealligator.infinityforreddit.network.RedditMediaExtensionInterceptor
 import ml.docilealligator.infinityforreddit.post.FetchImageHostMedia
@@ -63,7 +64,7 @@ import retrofit2.Retrofit
 
 class DownloadMediaService : JobService() {
     private val jobs = ServiceJobs(this)
-    private val downloadClient by lazy { OkHttpClient() }
+    private val downloadClient by lazy { NetworkModule.clientBuilder().build() }
     @field:Inject @field:Named("download_media") lateinit var retrofit: Retrofit
     @field:Inject @field:Named("redgifs") lateinit var mRedgifsRetrofit: Retrofit
     @field:Inject lateinit var mStreamableApiProvider: Provider<StreamableAPI>

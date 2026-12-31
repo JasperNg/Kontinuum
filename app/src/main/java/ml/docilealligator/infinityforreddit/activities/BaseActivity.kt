@@ -76,6 +76,7 @@ import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.utils.TextToSpeechHelper
 import ml.docilealligator.infinityforreddit.utils.Utils
+import ml.docilealligator.infinityforreddit.utils.observeTabCentering
 import ml.docilealligator.infinityforreddit.viewmodels.TextToSpeechViewModel
 import org.greenrobot.eventbus.EventBus
 
@@ -553,6 +554,7 @@ abstract class BaseActivity : AppCompatActivity(), CustomFontReceiver, Restorabl
     }
 
     protected open fun applyTabLayoutTheme(tabLayout: TabLayout) {
+        tabLayout.observeTabCentering(this, defaultSharedPreferences)
         tabLayout.setBackgroundColor(customThemeWrapper.colorPrimary)
         tabLayout.setSelectedTabIndicatorColor(customThemeWrapper.tabLayoutWithCollapsedCollapsingToolbarTabIndicator)
         val textColor = customThemeWrapper.tabLayoutWithCollapsedCollapsingToolbarTextColor

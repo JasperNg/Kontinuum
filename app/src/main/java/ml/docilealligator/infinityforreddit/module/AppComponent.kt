@@ -137,6 +137,8 @@ import ml.docilealligator.infinityforreddit.worker.PullNotificationWorker
 @Singleton
 @Component(modules = [AppModule::class, NetworkModule::class])
 interface AppComponent {
+    fun appUpdater(): ml.docilealligator.infinityforreddit.update.AppUpdater
+
     fun apiCallTracker(): ml.docilealligator.infinityforreddit.apimonitor.ApiCallTracker
 
     /**

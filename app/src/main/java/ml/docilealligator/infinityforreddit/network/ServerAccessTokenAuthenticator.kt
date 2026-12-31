@@ -6,6 +6,7 @@ import java.io.IOException
 import ml.docilealligator.infinityforreddit.account.Account
 import ml.docilealligator.infinityforreddit.apis.ServerAPI
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import okhttp3.Authenticator
@@ -23,6 +24,7 @@ class ServerAccessTokenAuthenticator(
 ) : Authenticator {
     private val api by lazy {
         Retrofit.Builder()
+            .client(NetworkModule.clientBuilder().build())
             .baseUrl(APIUtils.SERVER_API_BASE_URI)
             .addConverterFactory(ScalarsConverterFactory.create())
             .build()

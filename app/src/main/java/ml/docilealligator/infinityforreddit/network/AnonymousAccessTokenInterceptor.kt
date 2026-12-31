@@ -2,8 +2,10 @@ package ml.docilealligator.infinityforreddit.network
 
 import android.content.Context
 import android.util.Log
-import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase
+import ml.docilealligator.infinityforreddit.BuildConfig
 import ml.docilealligator.infinityforreddit.apis.RedditAPIKt
+import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import okhttp3.Interceptor
 import okhttp3.Response
@@ -17,7 +19,10 @@ class AnonymousAccessTokenInterceptor(
     private val redditDataRoomDatabase: RedditDataRoomDatabase
 ) : Interceptor {
     private val context = context.applicationContext ?: context
-    private val cachedAccessToken = AtomicReference<String?>(null)
+    private val processToken = AtomicReference<String?>(null)
+    // The singleton can outlive multiple instrumented sessions and their Room data.
+    private val cachedAccessToken: AtomicReference<String?>
+        get() = if (BuildConfig.DEBUG) NetworkModule.testRouting?.anonymousToken ?: processToken else processToken
     private val refreshLock = Any()
 
     private companion object {

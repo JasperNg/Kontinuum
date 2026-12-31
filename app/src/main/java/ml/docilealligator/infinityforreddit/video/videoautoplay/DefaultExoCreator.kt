@@ -25,6 +25,7 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -32,6 +33,7 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MediaSourceEventListener
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 
 @UnstableApi
@@ -45,10 +47,13 @@ open class DefaultExoCreator(
     private val renderersFactory = DefaultRenderersFactory(toro.context)
         .setExtensionRendererMode(config.extensionMode)
     private val mediaDataSourceFactory: DataSource.Factory
-    private val manifestDataSourceFactory = DefaultDataSource.Factory(toro.context)
+    private val manifestDataSourceFactory: DataSource.Factory
 
     init {
-        val base = config.dataSourceFactory ?: DefaultHttpDataSource.Factory()
+        // DASH and SmoothStreaming manifests otherwise bypass the injected OkHttp media client.
+        val testHttp = NetworkModule.testRouting?.let { OkHttpDataSource.Factory(NetworkModule.clientBuilder().build()) }
+        manifestDataSourceFactory = testHttp ?: DefaultDataSource.Factory(toro.context)
+        val base = config.dataSourceFactory ?: testHttp ?: DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
             .setUserAgent(APIUtils.USER_AGENT)
         mediaDataSourceFactory = config.cache?.let {

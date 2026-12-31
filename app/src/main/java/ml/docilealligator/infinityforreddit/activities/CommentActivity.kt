@@ -71,6 +71,7 @@ import ml.docilealligator.infinityforreddit.markdown.emote.EmoteCloseBracketInli
 import ml.docilealligator.infinityforreddit.markdown.emote.EmotePlugin
 import ml.docilealligator.infinityforreddit.markdown.imageandgif.ImageAndGifEntry
 import ml.docilealligator.infinityforreddit.markdown.imageandgif.ImageAndGifPlugin
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.network.AnyAccountAccessTokenAuthenticator
 import ml.docilealligator.infinityforreddit.repositories.CommentActivityRepository
 import ml.docilealligator.infinityforreddit.thing.GiphyGif
@@ -84,7 +85,6 @@ import ml.docilealligator.infinityforreddit.utils.Utils
 import ml.docilealligator.infinityforreddit.viewmodels.CommentActivityViewModel
 import ml.docilealligator.infinityforreddit.viewmodels.SendCommentResult
 import okhttp3.ConnectionPool
-import okhttp3.OkHttpClient
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -461,7 +461,7 @@ class CommentActivity : BaseActivity(),
             APIUtils.getClientId(applicationContext), mRetrofit, mRedditDataRoomDatabase,
             account, mCurrentAccountSharedPreferences,
         )
-        val client = OkHttpClient.Builder()
+        val client = NetworkModule.clientBuilder()
             .authenticator(authenticator)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)

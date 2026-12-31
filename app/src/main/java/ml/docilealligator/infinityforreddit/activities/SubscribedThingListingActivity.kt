@@ -65,6 +65,7 @@ import ml.docilealligator.infinityforreddit.fragments.FollowedUsersListingFragme
 import ml.docilealligator.infinityforreddit.fragments.MultiRedditListingFragment
 import ml.docilealligator.infinityforreddit.fragments.SubscribedSubredditsListingFragment
 import ml.docilealligator.infinityforreddit.multireddit.FetchMyMultiReddits
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit
 import ml.docilealligator.infinityforreddit.network.AnyAccountAccessTokenAuthenticator
 import ml.docilealligator.infinityforreddit.resume.Restorable
@@ -83,7 +84,6 @@ import ml.docilealligator.infinityforreddit.utils.JSONUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.utils.Utils
 import okhttp3.ConnectionPool
-import okhttp3.OkHttpClient
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.json.JSONObject
@@ -180,7 +180,7 @@ class SubscribedThingListingActivity : BaseActivity(),
         accessToken = account.accessToken
         accountName = account.accountName
         profileImageUrl = account.profileImageUrl
-        val client = OkHttpClient.Builder()
+        val client = NetworkModule.clientBuilder()
             .authenticator(AnyAccountAccessTokenAuthenticator(
                 APIUtils.getClientId(applicationContext), mRetrofit, mRedditDataRoomDatabase,
                 account, mCurrentAccountSharedPreferences

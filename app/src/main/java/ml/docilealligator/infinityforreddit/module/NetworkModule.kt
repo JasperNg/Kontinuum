@@ -2,11 +2,20 @@ package ml.docilealligator.infinityforreddit.module
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import dagger.Module
 import dagger.Provides
+import java.io.IOException
+import java.net.Proxy
+import java.net.ProxySelector
+import java.net.SocketAddress
+import java.net.URI
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Named
 import javax.inject.Singleton
+import ml.docilealligator.infinityforreddit.BuildConfig
 import ml.docilealligator.infinityforreddit.apimonitor.ApiCallTracker
 import ml.docilealligator.infinityforreddit.apimonitor.ApiMonitorEventListener
 import ml.docilealligator.infinityforreddit.apis.StreamableAPI
@@ -31,6 +40,36 @@ import retrofit2.converter.scalars.ScalarsConverterFactory
 object NetworkModule {
     private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
 
+    // Infinity can construct singleton clients before a JUnit rule runs. Consult the hook
+    // at call time, including on newBuilder() copies. Release clients have no extra interceptor.
+    internal interface TestRouting : Interceptor {
+        val proxySelector: ProxySelector
+        val anonymousToken: AtomicReference<String?>
+        fun webResponse(request: WebResourceRequest): WebResourceResponse?
+    }
+
+    @Volatile
+    internal var testRouting: TestRouting? = null
+        get() = if (BuildConfig.DEBUG) field else null
+
+    internal fun clientBuilder(selector: ProxySelector? = null): OkHttpClient.Builder =
+        OkHttpClient.Builder().apply {
+            if (BuildConfig.DEBUG) {
+                addInterceptor { chain -> testRouting?.intercept(chain) ?: chain.proceed(chain.request()) }
+                val normal = selector ?: ProxySelector.getDefault()
+                proxySelector(object : ProxySelector() {
+                    override fun select(uri: URI) =
+                        (testRouting?.proxySelector ?: normal)?.select(uri) ?: listOf(Proxy.NO_PROXY)
+
+                    override fun connectFailed(uri: URI, address: SocketAddress, error: IOException) {
+                        (testRouting?.proxySelector ?: normal)?.connectFailed(uri, address, error)
+                    }
+                })
+            } else if (selector != null) {
+                proxySelector(selector)
+            }
+        }
+
     @JvmStatic
     @Provides
     @Named("base")
@@ -41,8 +80,7 @@ object NetworkModule {
     ): OkHttpClient {
         // The selector picks up preference changes for the lifetime of this client.
         val proxySelector = PreferenceProxySelector.get(mProxySharedPreferences)
-        val client = OkHttpClient.Builder()
-            .proxySelector(proxySelector)
+        val client = clientBuilder(proxySelector)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
@@ -71,6 +109,15 @@ object NetworkModule {
             .addConverterFactory(ScalarsConverterFactory.create())
             .addConverterFactory(SortTypeConverterFactory.create())
             .addCallAdapterFactory(GuavaCallAdapterFactory.create())
+            .build()
+
+    @JvmStatic
+    @Provides
+    @Named("github")
+    @Singleton
+    fun provideGitHubRetrofit(@Named("base") retrofit: Retrofit): Retrofit =
+        retrofit.newBuilder()
+            .baseUrl("https://api.github.com/")
             .build()
 
     @JvmStatic
@@ -116,7 +163,11 @@ object NetworkModule {
         connectionPool: ConnectionPool,
     ): OkHttpClient =
         httpClient.newBuilder()
-            .addInterceptor(AnonymousAccessTokenInterceptor(context, retrofit, redditDataRoomDatabase))
+            .apply {
+                val auth = AnonymousAccessTokenInterceptor(context, retrofit, redditDataRoomDatabase)
+                // In debug, auth must see www.reddit.com before a test rewrites the destination.
+                if (BuildConfig.DEBUG) interceptors().add(0, auth) else addInterceptor(auth)
+            }
             .connectionPool(connectionPool)
             .build()
 

@@ -8,6 +8,8 @@ import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import ml.docilealligator.infinityforreddit.R
+import ml.docilealligator.infinityforreddit.account.AccountScopedKeys
+import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -50,6 +52,29 @@ class SettingsSearchRegistryTest {
             .sorted()
 
         assertEquals("preference screens that produced no searchable items", emptyList<String>(), missing)
+    }
+
+    @Test
+    fun indexesCenterTabsUnderInterface() {
+        val item = itemTitled(R.string.settings_center_tabs_title)
+        assertEquals(context.getString(R.string.settings_interface_title), item.breadcrumb)
+        assertEquals(InterfacePreferenceFragment::class.java, item.fragmentClass)
+        assertEquals(SharedPreferencesUtils.CENTER_TABS, item.key)
+    }
+
+    @Test
+    fun updatePreferencesAreSearchableUnderAboutAndGlobal() {
+        for ((title, key) in listOf(
+            R.string.settings_check_for_updates to SharedPreferencesUtils.CHECK_FOR_UPDATES,
+            R.string.settings_auto_check_updates to SharedPreferencesUtils.AUTO_CHECK_UPDATES,
+            R.string.settings_include_prerelease_updates to SharedPreferencesUtils.INCLUDE_PRERELEASE_UPDATES,
+        )) {
+            val row = itemTitled(title)
+            assertEquals(key, row.key)
+            assertEquals(AboutPreferenceFragment::class.java, row.fragmentClass)
+            assertEquals(context.getString(R.string.settings_about_master_title), row.breadcrumb)
+            assertFalse(AccountScopedKeys.isScoped(AccountScopedKeys.DEFAULT_PREFERENCES, key))
+        }
     }
 
     @Test

@@ -31,4 +31,19 @@
         app:title="@string/settings_version_title"
         app:summary="@string/settings_version_summary" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+        app:key="check_for_updates"
+        app:title="@string/settings_check_for_updates"
+        app:summary="@string/update_check_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+        app:key="auto_check_updates"
+        app:defaultValue="true"
+        app:title="@string/settings_auto_check_updates"
+        app:summary="@string/settings_auto_check_updates_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+        app:key="include_prerelease_updates"
+        app:title="@string/settings_include_prerelease_updates" />
+
 </PreferenceScreen>

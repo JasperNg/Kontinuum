@@ -45,6 +45,7 @@ import ml.docilealligator.infinityforreddit.customviews.WebViewRenderProcessGone
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase
 import ml.docilealligator.infinityforreddit.databinding.ActivityLoginBinding
 import ml.docilealligator.infinityforreddit.events.NewUserLoggedInEvent
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import ml.docilealligator.infinityforreddit.utils.OAuthLoginHelper
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
@@ -124,6 +125,9 @@ class LoginActivity : BaseActivity() {
     }
 
     private inner class LoginClient : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+            NetworkModule.testRouting?.webResponse(request) ?: super.shouldInterceptRequest(view, request)
+
         @Deprecated("Required for pre-N WebViews")
         override fun shouldOverrideUrlLoading(view: WebView, url: String?): Boolean {
             if (url == null || !url.startsWith(APIUtils.REDIRECT_URI)) return false

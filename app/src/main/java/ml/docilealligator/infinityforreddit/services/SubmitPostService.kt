@@ -41,6 +41,7 @@ import ml.docilealligator.infinityforreddit.events.SubmitPollPostEvent
 import ml.docilealligator.infinityforreddit.events.SubmitTextOrLinkPostEvent
 import ml.docilealligator.infinityforreddit.events.SubmitVideoOrGifPostEvent
 import ml.docilealligator.infinityforreddit.markdown.RichTextJSONConverter
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 import ml.docilealligator.infinityforreddit.network.AnyAccountAccessTokenAuthenticator
 import ml.docilealligator.infinityforreddit.post.Post
 import ml.docilealligator.infinityforreddit.post.SubmitPost
@@ -52,7 +53,6 @@ import ml.docilealligator.infinityforreddit.utils.JSONUtils
 import ml.docilealligator.infinityforreddit.utils.NotificationUtils
 import ml.docilealligator.infinityforreddit.utils.Utils
 import okhttp3.ConnectionPool
-import okhttp3.OkHttpClient
 import org.greenrobot.eventbus.EventBus
 import org.json.JSONException
 import org.json.JSONObject
@@ -150,7 +150,7 @@ class SubmitPostService : JobService() {
                 mOauthRetrofit
                     .newBuilder()
                     .client(
-                        OkHttpClient.Builder()
+                        NetworkModule.clientBuilder()
                             .addInterceptor(jobs.trackCall(params))
                             .authenticator(
                                 AnyAccountAccessTokenAuthenticator(

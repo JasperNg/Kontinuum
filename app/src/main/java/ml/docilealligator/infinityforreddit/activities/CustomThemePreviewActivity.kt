@@ -46,6 +46,7 @@ import ml.docilealligator.infinityforreddit.fragments.ThemePreviewCommentsFragme
 import ml.docilealligator.infinityforreddit.fragments.ThemePreviewPostsFragment
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils as Keys
 import ml.docilealligator.infinityforreddit.utils.Utils
+import ml.docilealligator.infinityforreddit.utils.observeTabCentering
 
 /** Render the actual post and comment views against the unsaved palette. */
 class CustomThemePreviewActivity : AppCompatActivity(), CustomFontReceiver {
@@ -242,6 +243,7 @@ class CustomThemePreviewActivity : AppCompatActivity(), CustomFontReceiver {
     }
 
     protected fun applyTabLayoutTheme(tabLayout: TabLayout) {
+        tabLayout.observeTabCentering(this, mSharedPreferences)
         tabLayout.setBackgroundColor(customTheme.colorPrimary)
         tabLayout.setSelectedTabIndicatorColor(customTheme.tabLayoutWithCollapsedCollapsingToolbarTabIndicator)
         val color = customTheme.tabLayoutWithCollapsedCollapsingToolbarTextColor

@@ -22,6 +22,7 @@ import java.util.Locale
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import ml.docilealligator.infinityforreddit.module.NetworkModule
 
 /**
  * Gets Reddit's website token the way a browser does: by opening reddit.com, in a WebView nobody
@@ -151,6 +152,9 @@ class WebViewRedditWebTokenSource(
         view.settings.loadsImagesAutomatically = false
         view.settings.blockNetworkImage = true
         view.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                NetworkModule.testRouting?.webResponse(request) ?: super.shouldInterceptRequest(view, request)
+
             override fun onPageFinished(view: WebView, url: String?) {
                 deliverIfReady()
             }
