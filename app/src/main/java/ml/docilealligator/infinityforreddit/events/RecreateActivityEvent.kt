@@ -1,0 +1,3 @@
+package ml.docilealligator.infinityforreddit.events
+
+class RecreateActivityEvent

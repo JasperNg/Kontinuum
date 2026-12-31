@@ -1,0 +1,5 @@
+<p>Kontinuum is an open-source Reddit client for Android, built with Kotlin and Jetpack Compose. Browse posts, read comments and switch between accounts. You can set your own Reddit Client ID in Settings.</p>
+
+<p>This limited public release is for testing. Report problems at https://github.com/JasperNg/Kontinuum/issues.</p>
+
+<p>Kontinuum is based on Continuum and Infinity for Reddit and is licensed under AGPL-3.0.</p>
