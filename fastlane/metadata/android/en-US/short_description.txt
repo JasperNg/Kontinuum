@@ -1,1 +1,1 @@
-A Reddit client for Android in limited public preview.
+Continuum but Kotlin — an ad-free Reddit client for Android.

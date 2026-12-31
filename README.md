@@ -1,4 +1,10 @@
-# Kontinuum
+<p align="center">
+  <img width="128" height="128" alt="Kontinuum" src="assets/logo/kontinuum.svg">
+</p>
+
+<h1 align="center">Kontinuum</h1>
+
+<p align="center"><strong>Continuum but Kotlin.</strong></p>
 
 Kontinuum is a Reddit client for Android, rewritten in pure Kotlin with Jetpack Compose. It builds on Continuum, a fork of [Infinity for Reddit](https://github.com/Docile-Alligator/Infinity-For-Reddit). Some screens still use Android Views and XML layouts.
 
@@ -11,6 +17,14 @@ Kontinuum is a Reddit client for Android, rewritten in pure Kotlin with Jetpack 
 3. To use your own Reddit Client ID, open **Settings → API Keys** and follow the [setup guide](SETUP.md). You can change the ID, redirect URI and user agent without rebuilding.
 
 Kontinuum uses its own Android application ID (`io.github.jasperng.kontinuum`, or `io.github.jasperng.kontinuum.debug` for debug builds), so it can be installed alongside other Reddit clients.
+
+### Verification
+
+You can verify release APKs with [AppVerifier](https://github.com/soupslurpr/AppVerifier):
+
+```text
+io.github.jasperng.kontinuum EB:23:15:8B:DF:C6:B9:3E:9F:CB:60:84:88:84:EC:6B:57:87:94:14:CC:BB:6B:83:92:A4:B5:5E:97:65:1B:24
+```
 
 See the [FAQ](FAQ.md) for sign-in and installation help, or [configure an optional GIPHY key](GIPHY.md).
 

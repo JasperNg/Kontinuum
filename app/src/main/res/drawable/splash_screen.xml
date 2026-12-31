@@ -3,4 +3,10 @@
 
     <item android:drawable="@color/backgroundColor" />
 
+    <item
+        android:drawable="@drawable/ic_launcher_foreground"
+        android:gravity="center"
+        android:width="192dp"
+        android:height="192dp" />
+
 </layer-list>
