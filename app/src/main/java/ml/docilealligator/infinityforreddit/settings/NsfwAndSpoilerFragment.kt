@@ -109,7 +109,7 @@ fun NsfwAndSpoilerScreen(
 @Composable
 private fun ContentWarning(onAgree: () -> Unit, onDecline: () -> Unit, onOpenLink: (String) -> Unit) {
     val agreement = "https://www.redditinc.com/policies/user-agreement"
-    val privacy = PROJECT_URL
+    val privacy = "$PROJECT_URL/blob/main/PRIVACY.md"
     val message = stringResource(R.string.warning_message_nsfw_content, agreement, privacy)
     val style = TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
     val annotated = buildAnnotatedString {

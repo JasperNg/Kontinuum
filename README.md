@@ -53,4 +53,4 @@ Debug builds use `io.github.jasperng.kontinuum.debug` and need no release signin
 
 ## License and history
 
-Kontinuum continues the work of the Continuum and Infinity for Reddit contributors under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). The [inherited changelog](CHANGELOG.md) records upstream releases.
+Kontinuum continues the work of the Continuum and Infinity for Reddit contributors under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). See [PRIVACY.md](PRIVACY.md) for privacy details and the [inherited changelog](CHANGELOG.md) for upstream release history.
